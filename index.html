@@ -1,294 +1,119 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio of Daniel Tommy Hindolo Lahai — developer and problem solver.">
-  <title>Daniel Tommy Hindolo Lahai | Developer</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Daniel Tommy Hindolo Lahai — developer and problem solver.">
+  <title>Daniel Tommy Hindolo Lahai</title>
   <style>
-    :root {
-      --ink: #132238;
-      --muted: #64748b;
-      --paper: #f6f3ec;
-      --card: #fffefa;
-      --lime: #dff15a;
-      --orange: #ff7445;
-      --line: #ddd8cc;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      background:
-        radial-gradient(circle at 92% 8%, rgba(223, 241, 90, .38), transparent 18rem),
-        var(--paper);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-    a { color: inherit; text-decoration: none; }
-
-    .shell { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
-    nav {
-      height: 86px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid rgba(19, 34, 56, .1);
-    }
-    .brand { font-size: 18px; font-weight: 900; letter-spacing: -.04em; }
-    .brand span { color: var(--orange); }
-    .nav-links { display: flex; gap: 30px; font-size: 14px; font-weight: 750; }
-    .nav-links a { opacity: .72; }
-    .nav-links a:hover { opacity: 1; }
-    .github-link {
-      min-width: 40px;
-      height: 40px;
-      padding: 0 12px;
-      display: grid;
-      place-items: center;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: rgba(255,255,255,.65);
-      font-size: 12px;
-      font-weight: 850;
-    }
-
-    .hero {
-      min-height: 620px;
-      display: grid;
-      grid-template-columns: 1.15fr .85fr;
-      align-items: center;
-      gap: 50px;
-      padding: 72px 0;
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 22px;
-      font-size: 12px;
-      font-weight: 850;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-    }
-    .eyebrow::before { content: ""; width: 34px; height: 2px; background: var(--orange); }
-    h1 {
-      max-width: 760px;
-      margin: 0;
-      font-size: clamp(58px, 7vw, 94px);
-      line-height: .92;
-      letter-spacing: -.075em;
-      font-weight: 900;
-    }
-    h1 span { color: var(--orange); }
-    .intro {
-      max-width: 590px;
-      margin: 28px 0 34px;
-      color: var(--muted);
-      font-size: 18px;
-      line-height: 1.75;
-    }
-    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
-    .button {
-      height: 54px;
-      padding: 0 22px;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      border: 1px solid var(--ink);
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 850;
-      transition: .2s;
-    }
-    .button.primary { color: white; background: var(--ink); }
-    .button:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(19,34,56,.12); }
-
-    .portrait-wrap { position: relative; display: grid; place-items: center; min-height: 440px; }
-    .shape {
-      position: absolute;
-      width: 390px;
-      height: 390px;
-      border-radius: 46% 54% 61% 39% / 44% 41% 59% 56%;
-      background: var(--lime);
-      transform: rotate(-8deg);
-    }
-    .portrait {
-      position: relative;
-      width: 330px;
-      height: 400px;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      border: 12px solid var(--card);
-      border-radius: 160px 160px 30px 30px;
-      background: linear-gradient(145deg, #263649, #87909b);
-      box-shadow: 0 20px 50px rgba(41,35,24,.12);
-      color: white;
-      font-size: 88px;
-      font-weight: 900;
-      letter-spacing: -.08em;
-    }
-    .portrait span { color: var(--lime); }
-    .status {
-      position: absolute;
-      right: 4px;
-      bottom: 18px;
-      padding: 12px 16px;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      background: var(--card);
-      box-shadow: 0 12px 30px rgba(41,35,24,.1);
-      font-size: 12px;
-      font-weight: 850;
-    }
-    .status::before {
-      content: "";
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      margin-right: 8px;
-      border-radius: 50%;
-      background: #47c776;
-    }
-
-    section { padding: 92px 0; }
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-      margin-bottom: 36px;
-    }
-    .section-head h2 {
-      margin: 0;
-      font-size: clamp(38px, 5vw, 58px);
-      letter-spacing: -.055em;
-    }
-    .section-head p { max-width: 440px; color: var(--muted); line-height: 1.7; }
-    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
-    .project {
-      min-height: 330px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 28px;
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      background: var(--card);
-      transition: .25s;
-    }
-    .project:hover { transform: translateY(-5px); box-shadow: 0 20px 50px rgba(41,35,24,.08); }
-    .project.featured { color: white; background: var(--ink); }
-    .project-label { font-size: 12px; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; opacity: .65; }
-    .project h3 { margin: 22px 0 12px; font-size: 38px; line-height: 1.05; letter-spacing: -.05em; }
-    .project p { max-width: 460px; color: var(--muted); line-height: 1.65; }
-    .featured p { color: #b9c0c9; }
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tag { padding: 8px 11px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; font-weight: 750; }
-    .featured .tag { border-color: #3d4857; }
-
-    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; align-items: start; gap: 70px; }
-    .about-grid h2 { margin: 0; font-size: 58px; line-height: 1; letter-spacing: -.06em; }
-    .about-copy { margin-top: 0; color: var(--muted); font-size: 20px; line-height: 1.8; }
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 32px; }
-    .stat { padding-top: 16px; border-top: 1px solid var(--line); }
-    .stat strong { display: block; font-size: 28px; }
-    .stat span { color: var(--muted); font-size: 13px; }
-
-    footer { padding: 36px 0 48px; border-top: 1px solid var(--line); }
-    .footer-row { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 13px; }
-
-    @media (max-width: 850px) {
-      .shell { padding: 0 20px; }
-      .nav-links { display: none; }
-      .hero { grid-template-columns: 1fr; padding-top: 52px; }
-      .portrait-wrap { min-height: 390px; }
-      .shape { width: 330px; height: 330px; }
-      .portrait { width: 280px; height: 350px; }
-      .projects, .about-grid { grid-template-columns: 1fr; }
-      .section-head { align-items: start; flex-direction: column; }
-      .about-grid { gap: 24px; }
-    }
+    :root{--ink:#17324d;--blue:#176b87;--blue-dark:#0f4c65;--mist:#eef6f7;--line:#d7e5e8;--text:#2f3e4d}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.55;background:#fff}a{color:#176b87;text-decoration-thickness:.08em;text-underline-offset:.12em}a:hover{color:#0f4c65}
+    .masthead{height:64px;border-bottom:1px solid #e5e8ea;background:#fff}.masthead-inner{max-width:1180px;height:64px;margin:auto;padding:0 24px;display:flex;align-items:center}.site-title{color:#111;font-size:18px;font-weight:700;text-decoration:none}.greedy-nav{margin-left:auto}.greedy-nav ul{display:flex;gap:28px;margin:0;padding:0;list-style:none}.greedy-nav a{color:#384552;font-size:14px;font-weight:600;text-decoration:none}.greedy-nav a:hover{color:var(--blue)}
+    #main{max-width:1180px;margin:34px auto 70px;padding:0 24px;display:grid;grid-template-columns:220px minmax(0,850px);gap:48px}.sidebar{color:#405263}.avatar{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;margin:0 0 16px;background:linear-gradient(145deg,#263649,#87909b);color:#fff;font-size:54px;font-weight:800;letter-spacing:-4px}.avatar span{color:#dff15a}.author-name{margin:0 0 4px;color:#111;font-size:20px;line-height:1.25}.author-bio{margin:0 0 14px;font-size:14px}.contact-list{margin:16px 0 0;padding:0;list-style:none;font-size:14px}.contact-list li{margin:8px 0}.contact-list a{color:#405263;text-decoration:none}.contact-list a:hover{color:var(--blue)}
+    .page{min-width:0}.page h1{display:none}.hero{margin:0 0 38px;padding:clamp(26px,5vw,54px);border-radius:20px;color:#fff;background:linear-gradient(135deg,var(--ink),var(--blue));box-shadow:0 18px 45px rgba(23,50,77,.18)}.eyebrow{margin:0 0 10px;color:#bfe4ec;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.hero h2{margin:0;color:#fff;font-size:clamp(28px,4vw,44px);line-height:1.08}.hero h2 span{color:#bfe4ec;font-weight:500}.role{margin:16px 0 4px;font-size:clamp(16px,2.5vw,21px);font-weight:700}.summary{margin:0;color:#dceff3}.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.button{display:inline-block;padding:8px 15px;border-radius:7px;font-size:14px;font-weight:700;text-decoration:none}.button-primary{background:#fff;color:var(--ink)!important}.button-outline{border:1px solid rgba(255,255,255,.65);color:#fff!important}.button:hover{transform:translateY(-1px)}
+    section{scroll-margin-top:24px}.page h2{margin:38px 0 12px;padding:0 0 7px;border-bottom:2px solid var(--line);color:var(--ink);font-size:28px;line-height:1.25}.page h3{color:var(--ink)}.research-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0 8px}.research-card{padding:19px;border:1px solid var(--line);border-radius:14px;background:#fff}.research-card strong{display:block;margin-bottom:7px;color:var(--ink)}.research-card span{color:#526579;font-size:.9rem;line-height:1.6}
+    .list-card{padding:15px 18px;border:1px solid var(--line);border-radius:12px;background:#fff}.publication-entry{padding:14px 0;border-bottom:1px solid var(--line)}.publication-entry:last-child{border-bottom:0}.publication-entry h3{margin:0 0 5px;font-size16px;line-height:1.45}.publication-authors{color:#526579;font-size:.88rem}.publication-venue{color:var(--blue-dark);font-size:.86rem;font-style:italic}.publication-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}.publication-links a{display:inline-block;padding:3px 9px;border:1px solid var(--blue);border-radius:5px;font-size:.78rem;text-decoration:none}.publication-links a:hover{background:var(--blue-dark);color:#fff}
+    .project-list{display:grid;gap:14px}.project-entry{padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:#fff}.project-entry h3{margin:0 0 5px;font-size16px}.project-entry p{margin:3px 0}.project-meta{color:#526579;font-size:.88rem}.news-list{display:grid;gap:14px}.news-item{padding:15px 18px;border:1px solid var(--line);border-radius:12px}.news-meta{margin:0;color:var(--blue);font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.news-item h3{margin:4px 0 5px;font-size17px}.news-item p:last-child{margin:0}
+    footer{border-top:1px solid #e5e8ea;color:#718090;font-size:13px}.footer-inner{max-width:1180px;margin:auto;padding:22px 24px}.menu-button{display:none;border:0;background:none;font-size:22px}
+    @media(max-width:760px){.masthead-inner{padding:0 16px}.greedy-nav ul{display:none}.menu-button{display:block;margin-left:auto}.greedy-nav.open ul{position:absolute;top:64px;left:0;right:0;display:flex;flex-direction:column;gap:0;padding:10px 16px;border-bottom:1px solid var(--line);background:#fff}.greedy-nav.open li a{display:block;padding:9px}#main{grid-template-columns:1fr;gap:24px;margin-top:24px;padding:0 16px}.sidebar{display:flex;align-items:center;gap:16px}.avatar{width:88px;height:88px;margin:0;font-size:34px}.contact-list{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px}.hero{border-radius:14px}.research-grid{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
-  <div class="shell">
-    <nav aria-label="Main navigation">
-      <a class="brand" href="#top">DTH<span>.</span></a>
-      <div class="nav-links">
-        <a href="#work">Work</a>
-        <a href="#about">About</a>
-        <a href="mailto:daniel@example.com">Contact</a>
-      </div>
-      <a class="github-link" href="https://github.com/danielhindolo-web" target="_blank" rel="noreferrer" aria-label="GitHub profile">GH</a>
-    </nav>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="site-title" href="#top">Daniel Tommy Hindolo Lahai</a>
+      <nav class="greedy-nav" id="nav">
+        <button class="menu-button" type="button" aria-label="Toggle navigation" aria-expanded="false" onclick="toggleMenu()">☰</button>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#work">Projects</a></li>
+          <li><a href="#repositories">Repositories</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-    <main id="top">
+  <main id="main">
+    <aside class="sidebar" aria-label="Profile">
+      <div>
+        <div class="avatar" aria-label="Daniel Tommy Hindolo Lahai">D<span>T</span></div>
+        <h2 class="author-name">Daniel Tommy Hindolo Lahai</h2>
+        <p class="author-bio">Developer &amp; problem solver</p>
+        <ul class="contact-list">
+          <li><a href="mailto:daniel@example.com">✉ Email</a></li>
+          <li><a href="https://github.com/danielhindolo-web" target="_blank" rel="noreferrer">⌘ GitHub</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <article class="page" id="top">
+      <header><h1>Daniel Tommy Hindolo Lahai</h1></header>
+
       <div class="hero">
-        <div>
-          <div class="eyebrow">Developer &amp; problem solver</div>
-          <h1>Daniel <span>Tommy</span><br>Hindolo Lahai.</h1>
-          <p class="intro">I build thoughtful digital experiences and turn ideas into practical, polished products. Welcome to my creative and technical work.</p>
-          <div class="actions">
-            <a class="button primary" href="#work">Explore my work <span aria-hidden="true">↘</span></a>
-            <a class="button" href="https://github.com/danielhindolo-web" target="_blank" rel="noreferrer">View GitHub <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-
-        <div class="portrait-wrap" aria-label="Profile illustration">
-          <div class="shape"></div>
-          <div class="portrait">D<span>T</span></div>
-          <div class="status">Open to opportunities</div>
+        <p class="eyebrow">Developer · Open to opportunities</p>
+        <h2>Daniel Tommy Hindolo Lahai</h2>
+        <p class="role">Developer &amp; problem solver</p>
+        <p class="summary">Building thoughtful, practical digital products and clear, human experiences.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#repositories">View repositories</a>
+          <a class="button button-outline" href="mailto:daniel@example.com">Get in touch</a>
         </div>
       </div>
-
-      <section id="work">
-        <div class="section-head">
-          <h2>Selected work.</h2>
-          <p>A growing collection of experiments, products, and ideas. Each project is designed to be useful and thoughtfully crafted.</p>
-        </div>
-        <div class="projects">
-          <article class="project featured">
-            <div>
-              <div class="project-label">Featured project</div>
-              <h3>DanielTommyHindoloLahai</h3>
-              <p>The foundation for my personal portfolio and developer presence.</p>
-            </div>
-            <div class="tags"><span class="tag">Portfolio</span><span class="tag">Web</span></div>
-          </article>
-          <article class="project">
-            <div>
-              <div class="project-label">In the workshop</div>
-              <h3>Next project.</h3>
-              <p>A new idea is taking shape. Follow the repository to see what comes next.</p>
-            </div>
-            <div class="tags"><span class="tag">Coming soon</span></div>
-          </article>
-        </div>
-      </section>
 
       <section id="about">
-        <div class="about-grid">
-          <h2>About me.</h2>
-          <div>
-            <p class="about-copy">I’m a curious builder who enjoys turning complex problems into simple, human experiences. My approach combines clear thinking, attention to detail, and a genuine commitment to making useful things.</p>
-            <div class="stats">
-              <div class="stat"><strong>1</strong><span>Public repository</span></div>
-              <div class="stat"><strong>∞</strong><span>Ideas to explore</span></div>
-              <div class="stat"><strong>100%</strong><span>Curiosity</span></div>
-            </div>
-          </div>
+        <h2>About</h2>
+        <p>I am a developer who enjoys turning complex problems into simple, useful experiences. My approach combines clear thinking, attention to detail, curiosity, and a genuine commitment to building practical products.</p>
+      </section>
+
+      <section id="work">
+        <h2>Areas of Work</h2>
+        <div class="research-grid">
+          <div class="research-card"><strong>Web Development</strong><span>Responsive websites, portfolio experiences, and thoughtfully designed digital interfaces.</span></div>
+          <div class="research-card"><strong>Software Development</strong><span>Practical problem solving, reusable code, developer tools, and maintainable applications.</span></div>
         </div>
       </section>
-    </main>
 
-    <footer>
-      <div class="footer-row">
-        <span>© 2026 Daniel Tommy Hindolo Lahai</span>
-        <a href="https://github.com/danielhindolo-web" target="_blank" rel="noreferrer">GitHub ↗</a>
-      </div>
-    </footer>
-  </div>
+      <section id="repositories">
+        <h2>Selected Repositories</h2>
+        <div class="project-list">
+          <article class="project-entry">
+            <h3><a href="https://github.com/danielhindolo-web/DanielTommyHindoloLahai" target="_blank" rel="noreferrer">DanielTommyHindoloLahai</a></h3>
+            <p class="project-meta">Personal portfolio · HTML · 2026</p>
+            <p>The source for my personal developer portfolio and online presence.</p>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <h2>Latest Activity</h2>
+        <div class="news-list">
+          <article class="news-item">
+            <p class="news-meta">Portfolio</p>
+            <h3>Personal website launched</h3>
+            <p>The new portfolio is available on GitHub Pages and is designed for clear, accessible presentation on desktop and mobile.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <p>I am open to development opportunities, collaborations, and useful ideas. Connect through <a href="https://github.com/danielhindolo-web" target="_blank" rel="noreferrer">GitHub</a> or send an <a href="mailto:daniel@example.com">email</a>.</p>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <div class="footer-inner">© 2026 Daniel Tommy Hindolo Lahai</div>
+  </footer>
+
+  <script>
+    function toggleMenu(){
+      const nav=document.getElementById('nav');
+      const button=nav.querySelector('button');
+      const open=nav.classList.toggle('open');
+      button.setAttribute('aria-expanded',open?'true':'false');
+    }
+  </script>
 </body>
 </html>
